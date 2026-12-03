@@ -1,0 +1,81 @@
+---
+title: Tag
+description: Categorization tag or filter chip. Alias of Chip.
+---
+
+import { Code } from "@astrojs/starlight/components";
+import ComponentSpec from "../../../components/docs/ComponentSpec.astro";
+import Preview from "../../../components/docs/Preview.astro";
+import Demo from "../../../demos/tag";
+import source from "../../../demos/tag.tsx?raw";
+
+<Preview>
+  <Demo client:load />
+</Preview>
+
+## Import
+
+```tsx
+import { Tag } from "@pelagornis/page/components";
+```
+
+## Example
+
+The preview above renders this file. Copy it into `src/components/` to start from it.
+
+<Code code={source} lang="tsx" title="src/components/TagExample.tsx" />
+
+## Use in MDX
+
+`Tag` can be written straight in an `.mdx` page. Import it below the frontmatter. It renders on the server, so no client directive is needed.
+
+```mdx title="src/content/docs/example.mdx"
+---
+title: Example
+---
+
+import { Tag } from "@pelagornis/page/components";
+
+<Tag variant="outline">Draft</Tag>
+<Tag variant="filled">Published</Tag>
+```
+
+## Use in Markdoc
+
+`pageMarkdoc()` registers a `tag` tag for this component. Add the preset once in `markdoc.config.mjs` (see [Use in Markdoc](/guides/markdoc/)), then write the tag in any `.mdoc` page.
+
+```md title="src/content/docs/example.mdoc"
+{% tag variant="outline" %}Draft{% /tag %}
+{% tag variant="filled" %}Published{% /tag %}
+```
+
+Attributes use the same names and values as the React props.
+
+## Variants
+
+Values the component accepts for each variant prop.
+
+<ComponentSpec id="tag" section="variants" />
+
+## Anatomy
+
+Parts of the component and the `data-refineui` role each one renders.
+
+<ComponentSpec id="tag" section="anatomy" />
+
+## States
+
+States the component styles. Component states are exposed as data attributes.
+
+<ComponentSpec id="tag" section="states" />
+
+## Keyboard
+
+Keys the component handles when it has focus.
+
+<ComponentSpec id="tag" section="keyboard" />
+
+## Reference
+
+- [RefineUI · Tag](https://ui.pelagornis.com/components/tag/) for design guidance and token detail.
+- [Use in MDX](/guides/mdx/) and [Use in Markdoc](/guides/markdoc/) for the general rules.

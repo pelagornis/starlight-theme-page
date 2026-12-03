@@ -1,0 +1,111 @@
+---
+title: Code Block
+description: タイトル、アクション、任意の行番号を持つソース一覧です。
+---
+
+import { Code } from "@astrojs/starlight/components";
+import ComponentSpec from "../../../../components/docs/ComponentSpec.astro";
+import Preview from "../../../../components/docs/Preview.astro";
+import Demo from "../../../../demos/code-block";
+import source from "../../../../demos/code-block.tsx?raw";
+
+<Preview>
+  <Demo client:load />
+</Preview>
+
+## インポート
+
+```tsx
+import {
+  CodeBlock,
+  CodeBlockActions,
+  CodeBlockContent,
+  CodeBlockCopyButton,
+  CodeBlockHeader,
+  CodeBlockLine,
+  CodeBlockTitle,
+} from "@pelagornis/page/components";
+```
+
+## 例
+
+上のプレビューはこのファイルを描画したものです。`src/components/` にコピーして使い始めてください。
+
+<Code code={source} lang="tsx" title="src/components/CodeBlockExample.tsx" />
+
+## MDX で使う
+
+`Code Block` は React の状態を共有する複数のパーツで構成されます。MDX に書いた子要素はそれぞれ別のアイランドとして描画されるため、パーツ同士がつながりません。上の例のように `.tsx` ファイルで組み立て、そのファイルをインポートしてください。
+
+```mdx title="src/content/docs/example.mdx"
+---
+title: Example
+---
+
+import CodeBlockExample from "../../components/CodeBlockExample";
+
+<CodeBlockExample client:load />
+```
+
+`client:load` はページの読み込み時にアイランドをハイドレートします。ページの下の方にあるコンテンツには `client:visible` を使ってください。
+
+## Markdoc で使う
+
+Markdoc タグは Astro コンポーネントを描画し、このコンポーネントはクライアント状態が必要です。例をハイドレートする `.astro` ファイルで包み、そのファイルをタグとして登録してください。
+
+```astro title="src/components/markdoc/CodeBlockExample.astro"
+---
+import CodeBlockExample from "../CodeBlockExample";
+---
+
+<CodeBlockExample client:load />
+```
+
+```js title="markdoc.config.mjs" ins={7-12}
+import { component, defineMarkdocConfig } from "@astrojs/markdoc/config";
+import starlightMarkdoc from "@astrojs/starlight-markdoc";
+import pageMarkdoc from "@pelagornis/page/markdoc";
+
+export default defineMarkdocConfig({
+  extends: [starlightMarkdoc(), pageMarkdoc()],
+  tags: {
+    "code-block-example": {
+      render: component("./src/components/markdoc/CodeBlockExample.astro"),
+      selfClosing: true,
+    },
+  },
+});
+```
+
+```md title="src/content/docs/example.mdoc"
+{% code-block-example /%}
+```
+
+## バリアント
+
+各 variant prop に渡せる値です。
+
+<ComponentSpec id="code-block" section="variants" />
+
+## 構造
+
+コンポーネントの各パーツと、それぞれが描画する `data-refineui` の役割です。
+
+<ComponentSpec id="code-block" section="anatomy" />
+
+## 状態
+
+コンポーネントがスタイルする状態です。コンポーネント状態は data 属性として公開されます。
+
+<ComponentSpec id="code-block" section="states" />
+
+## キーボード
+
+フォーカスがあるときにコンポーネントが扱うキーです。
+
+<ComponentSpec id="code-block" section="keyboard" />
+
+## 参考
+
+- デザインガイドとトークンの詳細は [RefineUI · Code Block](https://ui.pelagornis.com/components/code-block/) を参照してください。
+- 共通のルールは [MDX で使う](/ja/guides/mdx/) と [Markdoc で使う](/ja/guides/markdoc/) を参照してください。

@@ -1,0 +1,103 @@
+---
+title: Time Input
+description: 時・分のセグメントを持つ時刻入力です。
+---
+
+import { Code } from "@astrojs/starlight/components";
+import ComponentSpec from "../../../../components/docs/ComponentSpec.astro";
+import Preview from "../../../../components/docs/Preview.astro";
+import Demo from "../../../../demos/time-input";
+import source from "../../../../demos/time-input.tsx?raw";
+
+<Preview>
+  <Demo client:load />
+</Preview>
+
+## インポート
+
+```tsx
+import { TimeInput } from "@pelagornis/page/components";
+```
+
+## 例
+
+上のプレビューはこのファイルを描画したものです。`src/components/` にコピーして使い始めてください。
+
+<Code code={source} lang="tsx" title="src/components/TimeInputExample.tsx" />
+
+## MDX で使う
+
+`Time Input` は React の状態を共有する複数のパーツで構成されます。MDX に書いた子要素はそれぞれ別のアイランドとして描画されるため、パーツ同士がつながりません。上の例のように `.tsx` ファイルで組み立て、そのファイルをインポートしてください。
+
+```mdx title="src/content/docs/example.mdx"
+---
+title: Example
+---
+
+import TimeInputExample from "../../components/TimeInputExample";
+
+<TimeInputExample client:load />
+```
+
+`client:load` はページの読み込み時にアイランドをハイドレートします。ページの下の方にあるコンテンツには `client:visible` を使ってください。
+
+## Markdoc で使う
+
+Markdoc タグは Astro コンポーネントを描画し、このコンポーネントはクライアント状態が必要です。例をハイドレートする `.astro` ファイルで包み、そのファイルをタグとして登録してください。
+
+```astro title="src/components/markdoc/TimeInputExample.astro"
+---
+import TimeInputExample from "../TimeInputExample";
+---
+
+<TimeInputExample client:load />
+```
+
+```js title="markdoc.config.mjs" ins={7-12}
+import { component, defineMarkdocConfig } from "@astrojs/markdoc/config";
+import starlightMarkdoc from "@astrojs/starlight-markdoc";
+import pageMarkdoc from "@pelagornis/page/markdoc";
+
+export default defineMarkdocConfig({
+  extends: [starlightMarkdoc(), pageMarkdoc()],
+  tags: {
+    "time-input-example": {
+      render: component("./src/components/markdoc/TimeInputExample.astro"),
+      selfClosing: true,
+    },
+  },
+});
+```
+
+```md title="src/content/docs/example.mdoc"
+{% time-input-example /%}
+```
+
+## バリアント
+
+各 variant prop に渡せる値です。
+
+<ComponentSpec id="time-input" section="variants" />
+
+## 構造
+
+コンポーネントの各パーツと、それぞれが描画する `data-refineui` の役割です。
+
+<ComponentSpec id="time-input" section="anatomy" />
+
+## 状態
+
+コンポーネントがスタイルする状態です。コンポーネント状態は data 属性として公開されます。
+
+<ComponentSpec id="time-input" section="states" />
+
+## キーボード
+
+フォーカスがあるときにコンポーネントが扱うキーです。
+
+<ComponentSpec id="time-input" section="keyboard" />
+
+## 参考
+
+- デザインガイドとトークンの詳細は [RefineUI · Time Input](https://ui.pelagornis.com/components/time-input/) を参照してください。
+- 共通のルールは [MDX で使う](/ja/guides/mdx/) と [Markdoc で使う](/ja/guides/markdoc/) を参照してください。

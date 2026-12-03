@@ -1,0 +1,108 @@
+---
+title: Message
+description: 아바타와 푸터가 있는 Bubble 행을 감싸는 채팅 턴 레이아웃입니다.
+---
+
+import { Code } from "@astrojs/starlight/components";
+import ComponentSpec from "../../../../components/docs/ComponentSpec.astro";
+import Preview from "../../../../components/docs/Preview.astro";
+import Demo from "../../../../demos/message";
+import source from "../../../../demos/message.tsx?raw";
+
+<Preview>
+  <Demo client:load />
+</Preview>
+
+## 가져오기
+
+```tsx
+import {
+  Message,
+  MessageAvatar,
+  MessageContent,
+  MessageFooter,
+} from "@pelagornis/page/components";
+```
+
+## 예제
+
+위 미리보기는 이 파일을 렌더링한 것입니다. `src/components/`에 복사해서 시작하세요.
+
+<Code code={source} lang="tsx" title="src/components/MessageExample.tsx" />
+
+## MDX에서 사용
+
+`Message`는 React 상태를 공유하는 여러 파트로 구성됩니다. MDX에 쓴 자식은 각각 별도 아일랜드로 렌더되므로 파트끼리 연결되지 않습니다. 위 예처럼 `.tsx` 파일에서 조립한 뒤 그 파일을 가져오세요.
+
+```mdx title="src/content/docs/example.mdx"
+---
+title: Example
+---
+
+import MessageExample from "../../components/MessageExample";
+
+<MessageExample client:load />
+```
+
+`client:load`는 페이지 로드 시 아일랜드를 하이드레이트합니다. 페이지 아래쪽 콘텐츠에는 `client:visible`을 쓰세요.
+
+## Markdoc에서 사용
+
+Markdoc 태그는 Astro 컴포넌트를 렌더하고, 이 컴포넌트는 클라이언트 상태가 필요합니다. 예제를 하이드레이트하는 `.astro` 파일로 감싼 뒤 그 파일을 태그로 등록하세요.
+
+```astro title="src/components/markdoc/MessageExample.astro"
+---
+import MessageExample from "../MessageExample";
+---
+
+<MessageExample client:load />
+```
+
+```js title="markdoc.config.mjs" ins={7-12}
+import { component, defineMarkdocConfig } from "@astrojs/markdoc/config";
+import starlightMarkdoc from "@astrojs/starlight-markdoc";
+import pageMarkdoc from "@pelagornis/page/markdoc";
+
+export default defineMarkdocConfig({
+  extends: [starlightMarkdoc(), pageMarkdoc()],
+  tags: {
+    "message-example": {
+      render: component("./src/components/markdoc/MessageExample.astro"),
+      selfClosing: true,
+    },
+  },
+});
+```
+
+```md title="src/content/docs/example.mdoc"
+{% message-example /%}
+```
+
+## 변형
+
+각 variant prop에 넣을 수 있는 값입니다.
+
+<ComponentSpec id="message" section="variants" />
+
+## 구조
+
+컴포넌트를 이루는 부분과 각 부분이 렌더링하는 `data-refineui` 역할입니다.
+
+<ComponentSpec id="message" section="anatomy" />
+
+## 상태
+
+컴포넌트가 스타일하는 상태입니다. 컴포넌트 상태는 data 속성으로 노출됩니다.
+
+<ComponentSpec id="message" section="states" />
+
+## 키보드
+
+포커스가 있을 때 컴포넌트가 처리하는 키입니다.
+
+<ComponentSpec id="message" section="keyboard" />
+
+## 참고
+
+- 디자인 가이드와 토큰 상세는 [RefineUI · Message](https://ui.pelagornis.com/components/message/)를 참고하세요.
+- 공통 규칙은 [MDX에서 사용](/ko/guides/mdx/)과 [Markdoc에서 사용](/ko/guides/markdoc/)을 참고하세요.

@@ -1,0 +1,81 @@
+---
+title: Tag
+description: 分類タグまたはフィルターチップです。Chip のエイリアスです。
+---
+
+import { Code } from "@astrojs/starlight/components";
+import ComponentSpec from "../../../../components/docs/ComponentSpec.astro";
+import Preview from "../../../../components/docs/Preview.astro";
+import Demo from "../../../../demos/tag";
+import source from "../../../../demos/tag.tsx?raw";
+
+<Preview>
+  <Demo client:load />
+</Preview>
+
+## インポート
+
+```tsx
+import { Tag } from "@pelagornis/page/components";
+```
+
+## 例
+
+上のプレビューはこのファイルを描画したものです。`src/components/` にコピーして使い始めてください。
+
+<Code code={source} lang="tsx" title="src/components/TagExample.tsx" />
+
+## MDX で使う
+
+`Tag` は `.mdx` ページにそのまま書けます。frontmatter の下でインポートしてください。サーバーで描画されるので、client ディレクティブは要りません。
+
+```mdx title="src/content/docs/example.mdx"
+---
+title: Example
+---
+
+import { Tag } from "@pelagornis/page/components";
+
+<Tag variant="outline">Draft</Tag>
+<Tag variant="filled">Published</Tag>
+```
+
+## Markdoc で使う
+
+`pageMarkdoc()` がこのコンポーネントの `tag` タグを登録します。`markdoc.config.mjs` にプリセットを一度追加し（[Markdoc で使う](/ja/guides/markdoc/) を参照）、どの `.mdoc` ページでもタグを書いてください。
+
+```md title="src/content/docs/example.mdoc"
+{% tag variant="outline" %}Draft{% /tag %}
+{% tag variant="filled" %}Published{% /tag %}
+```
+
+属性名と値は React の props と同じです。
+
+## バリアント
+
+各 variant prop に渡せる値です。
+
+<ComponentSpec id="tag" section="variants" />
+
+## 構造
+
+コンポーネントの各パーツと、それぞれが描画する `data-refineui` の役割です。
+
+<ComponentSpec id="tag" section="anatomy" />
+
+## 状態
+
+コンポーネントがスタイルする状態です。コンポーネント状態は data 属性として公開されます。
+
+<ComponentSpec id="tag" section="states" />
+
+## キーボード
+
+フォーカスがあるときにコンポーネントが扱うキーです。
+
+<ComponentSpec id="tag" section="keyboard" />
+
+## 参考
+
+- デザインガイドとトークンの詳細は [RefineUI · Tag](https://ui.pelagornis.com/components/tag/) を参照してください。
+- 共通のルールは [MDX で使う](/ja/guides/mdx/) と [Markdoc で使う](/ja/guides/markdoc/) を参照してください。

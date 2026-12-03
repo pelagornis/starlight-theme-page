@@ -166,6 +166,8 @@ export function pageMarkdoc(): AstroMarkdocConfig {
       skeleton: tag("Skeleton", { width: { type: [String, Number] }, height: { type: [String, Number] }, shape: string }, true),
       badge: tag("Badge", { variant: string, layout: string }),
       chip: tag("Chip", { variant: string, size: string, disabled: boolean }),
+      tag: tag("Tag", { variant: string, size: string, disabled: boolean }),
+      kbd: tag("Kbd", {}),
       icon: tag(
         "WebIcon",
         { ...ariaLabel, name: { type: String, required: true }, size: number, color: string, iconStyle: string },

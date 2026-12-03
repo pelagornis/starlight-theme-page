@@ -1,0 +1,109 @@
+---
+title: Toolbar
+description: 带切换按钮和分隔线的成组编辑控件。
+---
+
+import { Code } from "@astrojs/starlight/components";
+import ComponentSpec from "../../../../components/docs/ComponentSpec.astro";
+import Preview from "../../../../components/docs/Preview.astro";
+import Demo from "../../../../demos/toolbar";
+import source from "../../../../demos/toolbar.tsx?raw";
+
+<Preview>
+  <Demo client:load />
+</Preview>
+
+## 导入
+
+```tsx
+import {
+  Toolbar,
+  ToolbarButton,
+  ToolbarDivider,
+  ToolbarGroup,
+  ToolbarToggleButton,
+} from "@pelagornis/page/components";
+```
+
+## 示例
+
+上方预览渲染的就是这个文件。复制到 `src/components/` 即可开始使用。
+
+<Code code={source} lang="tsx" title="src/components/ToolbarExample.tsx" />
+
+## 在 MDX 中使用
+
+`Toolbar` 由共享 React 状态的多个部分组成。写在 MDX 中的子节点会分别成为独立岛屿，彼此无法互通。请像上方示例一样在 `.tsx` 文件中组装，再导入该文件。
+
+```mdx title="src/content/docs/example.mdx"
+---
+title: Example
+---
+
+import ToolbarExample from "../../components/ToolbarExample";
+
+<ToolbarExample client:load />
+```
+
+`client:load` 会在页面加载时水合该岛屿。页面靠下的内容可使用 `client:visible`。
+
+## 在 Markdoc 中使用
+
+Markdoc 标签会渲染 Astro 组件，而该组件需要客户端状态。请用会水合示例的 `.astro` 文件包装，再把该文件注册为标签。
+
+```astro title="src/components/markdoc/ToolbarExample.astro"
+---
+import ToolbarExample from "../ToolbarExample";
+---
+
+<ToolbarExample client:load />
+```
+
+```js title="markdoc.config.mjs" ins={7-12}
+import { component, defineMarkdocConfig } from "@astrojs/markdoc/config";
+import starlightMarkdoc from "@astrojs/starlight-markdoc";
+import pageMarkdoc from "@pelagornis/page/markdoc";
+
+export default defineMarkdocConfig({
+  extends: [starlightMarkdoc(), pageMarkdoc()],
+  tags: {
+    "toolbar-example": {
+      render: component("./src/components/markdoc/ToolbarExample.astro"),
+      selfClosing: true,
+    },
+  },
+});
+```
+
+```md title="src/content/docs/example.mdoc"
+{% toolbar-example /%}
+```
+
+## 变体
+
+各 variant prop 可接受的值。
+
+<ComponentSpec id="toolbar" section="variants" />
+
+## 结构
+
+组件各部分及其渲染的 `data-refineui` 角色。
+
+<ComponentSpec id="toolbar" section="anatomy" />
+
+## 状态
+
+组件会样式化的状态。组件状态通过 data 属性暴露。
+
+<ComponentSpec id="toolbar" section="states" />
+
+## 键盘
+
+组件获得焦点时处理的按键。
+
+<ComponentSpec id="toolbar" section="keyboard" />
+
+## 参考
+
+- 设计指南与令牌细节见 [RefineUI · Toolbar](https://ui.pelagornis.com/components/toolbar/)。
+- 通用规则见 [在 MDX 中使用](/zh/guides/mdx/) 与 [在 Markdoc 中使用](/zh/guides/markdoc/)。

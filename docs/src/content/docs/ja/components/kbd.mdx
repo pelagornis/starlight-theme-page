@@ -1,0 +1,79 @@
+---
+title: Kbd
+description: キーボードショートカットを示すトークンです。
+---
+
+import { Code } from "@astrojs/starlight/components";
+import ComponentSpec from "../../../../components/docs/ComponentSpec.astro";
+import Preview from "../../../../components/docs/Preview.astro";
+import Demo from "../../../../demos/kbd";
+import source from "../../../../demos/kbd.tsx?raw";
+
+<Preview>
+  <Demo client:load />
+</Preview>
+
+## インポート
+
+```tsx
+import { Kbd } from "@pelagornis/page/components";
+```
+
+## 例
+
+上のプレビューはこのファイルを描画したものです。`src/components/` にコピーして使い始めてください。
+
+<Code code={source} lang="tsx" title="src/components/KbdExample.tsx" />
+
+## MDX で使う
+
+`Kbd` は `.mdx` ページにそのまま書けます。frontmatter の下でインポートしてください。サーバーで描画されるので、client ディレクティブは要りません。
+
+```mdx title="src/content/docs/example.mdx"
+---
+title: Example
+---
+
+import { Kbd } from "@pelagornis/page/components";
+
+<span>Open search with <Kbd>⌘</Kbd> <Kbd>K</Kbd></span>
+```
+
+## Markdoc で使う
+
+`pageMarkdoc()` がこのコンポーネントの `kbd` タグを登録します。`markdoc.config.mjs` にプリセットを一度追加し（[Markdoc で使う](/ja/guides/markdoc/) を参照）、どの `.mdoc` ページでもタグを書いてください。
+
+```md title="src/content/docs/example.mdoc"
+Open search with {% kbd %}⌘{% /kbd %} {% kbd %}K{% /kbd %}
+```
+
+属性名と値は React の props と同じです。
+
+## バリアント
+
+各 variant prop に渡せる値です。
+
+<ComponentSpec id="kbd" section="variants" />
+
+## 構造
+
+コンポーネントの各パーツと、それぞれが描画する `data-refineui` の役割です。
+
+<ComponentSpec id="kbd" section="anatomy" />
+
+## 状態
+
+コンポーネントがスタイルする状態です。コンポーネント状態は data 属性として公開されます。
+
+<ComponentSpec id="kbd" section="states" />
+
+## キーボード
+
+フォーカスがあるときにコンポーネントが扱うキーです。
+
+<ComponentSpec id="kbd" section="keyboard" />
+
+## 参考
+
+- デザインガイドとトークンの詳細は [RefineUI · Kbd](https://ui.pelagornis.com/components/kbd/) を参照してください。
+- 共通のルールは [MDX で使う](/ja/guides/mdx/) と [Markdoc で使う](/ja/guides/markdoc/) を参照してください。

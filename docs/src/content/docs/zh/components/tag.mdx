@@ -1,0 +1,81 @@
+---
+title: Tag
+description: 分类标签或筛选芯片，是 Chip 的别名。
+---
+
+import { Code } from "@astrojs/starlight/components";
+import ComponentSpec from "../../../../components/docs/ComponentSpec.astro";
+import Preview from "../../../../components/docs/Preview.astro";
+import Demo from "../../../../demos/tag";
+import source from "../../../../demos/tag.tsx?raw";
+
+<Preview>
+  <Demo client:load />
+</Preview>
+
+## 导入
+
+```tsx
+import { Tag } from "@pelagornis/page/components";
+```
+
+## 示例
+
+上方预览渲染的就是这个文件。复制到 `src/components/` 即可开始使用。
+
+<Code code={source} lang="tsx" title="src/components/TagExample.tsx" />
+
+## 在 MDX 中使用
+
+`Tag` 可以直接写在 `.mdx` 页面中。在 frontmatter 下方导入即可。它在服务器端渲染，不需要 client 指令。
+
+```mdx title="src/content/docs/example.mdx"
+---
+title: Example
+---
+
+import { Tag } from "@pelagornis/page/components";
+
+<Tag variant="outline">Draft</Tag>
+<Tag variant="filled">Published</Tag>
+```
+
+## 在 Markdoc 中使用
+
+`pageMarkdoc()` 会注册该组件的 `tag` 标签。在 `markdoc.config.mjs` 中添加一次预设（见 [在 Markdoc 中使用](/zh/guides/markdoc/)），即可在任意 `.mdoc` 页面中使用。
+
+```md title="src/content/docs/example.mdoc"
+{% tag variant="outline" %}Draft{% /tag %}
+{% tag variant="filled" %}Published{% /tag %}
+```
+
+属性名和值与 React props 相同。
+
+## 变体
+
+各 variant prop 可接受的值。
+
+<ComponentSpec id="tag" section="variants" />
+
+## 结构
+
+组件各部分及其渲染的 `data-refineui` 角色。
+
+<ComponentSpec id="tag" section="anatomy" />
+
+## 状态
+
+组件会样式化的状态。组件状态通过 data 属性暴露。
+
+<ComponentSpec id="tag" section="states" />
+
+## 键盘
+
+组件获得焦点时处理的按键。
+
+<ComponentSpec id="tag" section="keyboard" />
+
+## 参考
+
+- 设计指南与令牌细节见 [RefineUI · Tag](https://ui.pelagornis.com/components/tag/)。
+- 通用规则见 [在 MDX 中使用](/zh/guides/mdx/) 与 [在 Markdoc 中使用](/zh/guides/markdoc/)。

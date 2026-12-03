@@ -1,0 +1,79 @@
+---
+title: Kbd
+description: Native keyboard shortcut token.
+---
+
+import { Code } from "@astrojs/starlight/components";
+import ComponentSpec from "../../../components/docs/ComponentSpec.astro";
+import Preview from "../../../components/docs/Preview.astro";
+import Demo from "../../../demos/kbd";
+import source from "../../../demos/kbd.tsx?raw";
+
+<Preview>
+  <Demo client:load />
+</Preview>
+
+## Import
+
+```tsx
+import { Kbd } from "@pelagornis/page/components";
+```
+
+## Example
+
+The preview above renders this file. Copy it into `src/components/` to start from it.
+
+<Code code={source} lang="tsx" title="src/components/KbdExample.tsx" />
+
+## Use in MDX
+
+`Kbd` can be written straight in an `.mdx` page. Import it below the frontmatter. It renders on the server, so no client directive is needed.
+
+```mdx title="src/content/docs/example.mdx"
+---
+title: Example
+---
+
+import { Kbd } from "@pelagornis/page/components";
+
+<span>Open search with <Kbd>⌘</Kbd> <Kbd>K</Kbd></span>
+```
+
+## Use in Markdoc
+
+`pageMarkdoc()` registers a `kbd` tag for this component. Add the preset once in `markdoc.config.mjs` (see [Use in Markdoc](/guides/markdoc/)), then write the tag in any `.mdoc` page.
+
+```md title="src/content/docs/example.mdoc"
+Open search with {% kbd %}⌘{% /kbd %} {% kbd %}K{% /kbd %}
+```
+
+Attributes use the same names and values as the React props.
+
+## Variants
+
+Values the component accepts for each variant prop.
+
+<ComponentSpec id="kbd" section="variants" />
+
+## Anatomy
+
+Parts of the component and the `data-refineui` role each one renders.
+
+<ComponentSpec id="kbd" section="anatomy" />
+
+## States
+
+States the component styles. Component states are exposed as data attributes.
+
+<ComponentSpec id="kbd" section="states" />
+
+## Keyboard
+
+Keys the component handles when it has focus.
+
+<ComponentSpec id="kbd" section="keyboard" />
+
+## Reference
+
+- [RefineUI · Kbd](https://ui.pelagornis.com/components/kbd/) for design guidance and token detail.
+- [Use in MDX](/guides/mdx/) and [Use in Markdoc](/guides/markdoc/) for the general rules.
