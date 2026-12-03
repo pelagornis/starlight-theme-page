@@ -6,7 +6,7 @@ import {
   CommandInput,
   CommandItem,
   CommandList,
-  CommandSeparator,
+  CommandDivider,
 } from "@pelagornis/page/components";
 
 export default function CommandDemo() {
@@ -22,7 +22,7 @@ export default function CommandDemo() {
           </CommandItem>
           <CommandItem value="open">Open</CommandItem>
         </CommandGroup>
-        <CommandSeparator />
+        <CommandDivider />
         <CommandGroup>
           <CommandGroupHeading>Edit</CommandGroupHeading>
           <CommandItem value="copy">Copy</CommandItem>

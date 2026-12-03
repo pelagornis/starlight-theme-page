@@ -23,7 +23,7 @@ function localizedPathname(localeCode: string | undefined): string {
   const htmlExt = ".html";
   const isRootHtml = baseSegment?.endsWith(htmlExt);
   const baseSlug = isRootHtml ? baseSegment?.slice(0, -1 * htmlExt.length) : baseSegment;
-  if (baseSlug && baseSlug in config.locales) {
+  if (baseSlug && config.locales && baseSlug in config.locales) {
     if (localeCode) url.pathname = url.pathname.replace(baseSlug, localeCode);
     else if (isRootHtml) url.pathname = "/index.html";
     else url.pathname = url.pathname.replace("/" + baseSlug, "");
@@ -63,7 +63,7 @@ const social = Array.isArray(config.social)
     }))
   : [];
 
-const languages = config.isMultilingual
+const languages = config.isMultilingual && config.locales
   ? Object.entries(config.locales).map(([code, entry]) => ({
       value: localizedPathname(code),
       label: entry!.label,

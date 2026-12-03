@@ -3,7 +3,7 @@ import {
   Dropdown,
   DropdownContent,
   DropdownItem,
-  DropdownSeparator,
+  DropdownDivider,
   DropdownTrigger,
 } from "@pelagornis/page/components";
 
@@ -16,7 +16,7 @@ export default function DropdownDemo() {
       <DropdownContent align="start">
         <DropdownItem selected>Edit</DropdownItem>
         <DropdownItem>Duplicate</DropdownItem>
-        <DropdownSeparator />
+        <DropdownDivider />
         <DropdownItem disabled>Delete</DropdownItem>
       </DropdownContent>
     </Dropdown>

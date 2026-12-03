@@ -17,7 +17,7 @@ function localizedPathname(locale: string | undefined): string {
   const htmlExt = '.html';
   const isRootHtml = baseSegment?.endsWith(htmlExt);
   const baseSlug = isRootHtml ? baseSegment?.slice(0, -1 * htmlExt.length) : baseSegment;
-  if (baseSlug && baseSlug in config.locales) {
+  if (baseSlug && config.locales && baseSlug in config.locales) {
     if (locale) url.pathname = url.pathname.replace(baseSlug, locale);
     else if (isRootHtml) url.pathname = '/index.html';
     else url.pathname = url.pathname.replace('/' + baseSlug, '');
@@ -30,7 +30,7 @@ function localizedPathname(locale: string | undefined): string {
   return url.pathname;
 }
 
-const options = config.isMultilingual
+const options = config.isMultilingual && config.locales
   ? Object.entries(config.locales).map(([code, locale]) => ({
       value: localizedPathname(code),
       label: locale!.label,

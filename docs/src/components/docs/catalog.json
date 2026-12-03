@@ -99,7 +99,7 @@
       "id": "dropdown", "title": "Dropdown", "category": "actions",
       "description": "Action list that opens from a trigger.",
       "descriptionTranslations": {"ko": "트리거에서 열리는 동작 목록입니다.", "ja": "トリガーから開くアクションの一覧です。", "zh": "从触发器展开的操作列表。"},
-      "exports": ["Dropdown", "DropdownTrigger", "DropdownContent", "DropdownItem", "DropdownSeparator"], "spec": "dropdown", "refineui": "dropdown",
+      "exports": ["Dropdown", "DropdownTrigger", "DropdownContent", "DropdownItem", "DropdownDivider"], "spec": "dropdown", "refineui": "dropdown",
       "mdx": null, "markdoc": null
     },
     {
@@ -113,14 +113,14 @@
       "id": "context-menu", "title": "Context Menu", "category": "actions",
       "description": "Menu that opens from a right click on its trigger.",
       "descriptionTranslations": {"ko": "트리거를 오른쪽 클릭하면 열리는 메뉴입니다.", "ja": "トリガーを右クリックすると開くメニューです。", "zh": "在触发器上右键点击时打开的菜单。"},
-      "exports": ["ContextMenu", "ContextMenuTrigger", "ContextMenuPortal", "ContextMenuContent", "ContextMenuItem", "ContextMenuSeparator"], "spec": null, "refineui": "context-menu",
+      "exports": ["ContextMenu", "ContextMenuTrigger", "ContextMenuPortal", "ContextMenuContent", "ContextMenuItem", "ContextMenuDivider"], "spec": null, "refineui": "context-menu",
       "mdx": null, "markdoc": null
     },
     {
       "id": "command", "title": "Command", "category": "actions",
       "description": "Searchable command list. The header search uses it inside CommandDialog.",
       "descriptionTranslations": {"ko": "검색할 수 있는 명령 목록입니다. 헤더 검색이 CommandDialog 안에서 이 컴포넌트를 씁니다.", "ja": "検索できるコマンド一覧です。ヘッダーの検索は CommandDialog の中でこれを使います。", "zh": "可搜索的命令列表。页眉搜索在 CommandDialog 中使用它。"},
-      "exports": ["Command", "CommandInput", "CommandList", "CommandEmpty", "CommandGroup", "CommandGroupHeading", "CommandItem", "CommandSeparator", "CommandDialog"], "spec": "command", "refineui": "command",
+      "exports": ["Command", "CommandInput", "CommandList", "CommandEmpty", "CommandGroup", "CommandGroupHeading", "CommandItem", "CommandDivider", "CommandDialog"], "spec": "command", "refineui": "command",
       "mdx": null, "markdoc": null
     },
     {
@@ -196,7 +196,7 @@
       "id": "select", "title": "Select", "category": "forms",
       "description": "Pick one value from a list in a popover.",
       "descriptionTranslations": {"ko": "팝오버 목록에서 값 하나를 고릅니다.", "ja": "ポップオーバーの一覧から値を 1 つ選びます。", "zh": "从弹出列表中选择一个值。"},
-      "exports": ["Select", "SelectTrigger", "SelectValue", "SelectContent", "SelectItem", "SelectGroup", "SelectLabel", "SelectSeparator"], "spec": "select", "refineui": "select",
+      "exports": ["Select", "SelectTrigger", "SelectValue", "SelectContent", "SelectItem", "SelectGroup", "SelectLabel", "SelectDivider"], "spec": "select", "refineui": "select",
       "mdx": null, "markdoc": null
     },
     {

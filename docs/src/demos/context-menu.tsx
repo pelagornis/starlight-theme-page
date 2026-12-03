@@ -4,7 +4,7 @@ import {
   ContextMenuContent,
   ContextMenuItem,
   ContextMenuPortal,
-  ContextMenuSeparator,
+  ContextMenuDivider,
   ContextMenuTrigger,
   Text,
 } from "@pelagornis/page/components";
@@ -27,7 +27,7 @@ export default function ContextMenuDemo() {
         <ContextMenuContent>
           <ContextMenuItem>Copy</ContextMenuItem>
           <ContextMenuItem>Rename</ContextMenuItem>
-          <ContextMenuSeparator />
+          <ContextMenuDivider />
           <ContextMenuItem>Delete</ContextMenuItem>
         </ContextMenuContent>
       </ContextMenuPortal>

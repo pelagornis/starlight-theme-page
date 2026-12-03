@@ -5,7 +5,7 @@ import {
   SelectGroup,
   SelectItem,
   SelectLabel,
-  SelectSeparator,
+  SelectDivider,
   SelectTrigger,
   SelectValue,
 } from "@pelagornis/page/components";
@@ -24,7 +24,7 @@ export default function SelectDemo() {
           <SelectItem value="astro">Astro</SelectItem>
           <SelectItem value="eleventy">Eleventy</SelectItem>
         </SelectGroup>
-        <SelectSeparator />
+        <SelectDivider />
         <SelectItem value="next">Next.js</SelectItem>
       </SelectContent>
     </Select>

@@ -20,8 +20,8 @@
         "@astrojs/starlight": "^0.42.9",
         "@astrojs/starlight-markdoc": "^0.7.0",
         "@pelagornis/page": "workspace:*",
-        "@refineui/react": "0.2.1",
-        "@refineui/tokens": "^2.2.0",
+        "@refineui/react": "0.6.0",
+        "@refineui/tokens": "^2.3.0",
         "@refineui/web-icons": "^0.3.43",
         "astro": "^7.4.4",
         "react": "^19.3.1",
@@ -36,11 +36,11 @@
     },
     "packages/page": {
       "name": "@pelagornis/page",
-      "version": "2.0.0",
+      "version": "2.0.2",
       "dependencies": {
         "@pagefind/default-ui": "^1.6.0",
-        "@refineui/react": "0.2.1",
-        "@refineui/tokens": "^2.2.0",
+        "@refineui/react": "0.6.0",
+        "@refineui/tokens": "^2.3.0",
         "@refineui/utilities": "^0.0.4",
         "@refineui/web-icons": "^0.3.43",
         "@tailwindcss/vite": "^4.3.3",
@@ -484,9 +484,9 @@
 
     "@pelagornis/page": ["@pelagornis/page@workspace:packages/page"],
 
-    "@refineui/react": ["@refineui/react@0.2.1", "", { "dependencies": { "@refineui/tokens": "2.2.0", "@refineui/utilities": "0.0.4", "@refineui/web-icons": "^0.3.39", "clsx": "2.1.1" }, "peerDependencies": { "react": ">=18.0.0", "react-dom": ">=18.0.0" } }, "sha512-0C6P6pz819O6hjRvCp1ZpaSJnE/kxUQZDjr6S00GB/7J90y2obi7D1V+wV7RpyKKgKo8MHH69UGQ6UZ+kj7Ghw=="],
+    "@refineui/react": ["@refineui/react@0.6.0", "", { "dependencies": { "@refineui/tokens": "2.3.0", "@refineui/utilities": "0.0.4", "@refineui/web-icons": "^0.3.39", "clsx": "2.1.1" }, "peerDependencies": { "react": ">=18.0.0", "react-dom": ">=18.0.0" } }, "sha512-D51D7Mxw6KNAmUnaVVIP8rbZ2Ikp/Leh4lE9HQniceGZ+mV6gMttjD2+s5KTpBJiD4gRT8rJlvfPItY982eCcw=="],
 
-    "@refineui/tokens": ["@refineui/tokens@2.2.0", "", { "dependencies": { "@swc/helpers": "^0.5.1" }, "peerDependencies": { "tailwindcss": "^4.0.0" }, "optionalPeers": ["tailwindcss"] }, "sha512-whxOXIn9bD8HzY+YGqjvoHQyyuTCEjwq0/5wsMxnyobRHK+J2DsXmbxWtfasHqT9yipE+XKaCGsv7w3DTOvung=="],
+    "@refineui/tokens": ["@refineui/tokens@2.3.0", "", { "dependencies": { "@swc/helpers": "^0.5.1" }, "peerDependencies": { "tailwindcss": "^4.0.0" }, "optionalPeers": ["tailwindcss"] }, "sha512-ymKIT4Zhy81BGdnWlbe0jueapghejWCQ/Ya9STLh8N+BfmCioAs2dv8PFQfg24nvSB4IhNSclsBdCphsOpIZQA=="],
 
     "@refineui/utilities": ["@refineui/utilities@0.0.4", "", { "dependencies": { "@refineui/version": "1.0.1" }, "peerDependencies": { "react": ">=18.0.0", "react-dom": ">=18.0.0" } }, "sha512-kz4iFTU9ixcr6A5iOPSqU8HmUgNoWYLCeKQi9CX7tF03oCXwPokISRQFW5qnLQZIhW9jnFdO1QHU4DRNTxEy8w=="],
 

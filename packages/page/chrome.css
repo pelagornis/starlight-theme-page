@@ -1,37 +1,88 @@
 /**
  * Docs chrome. Unlayered so these beat Starlight's layered styles.
- * Values come from RefineUI semantic tokens, which already switch on
- * `[data-theme="dark"]`.
+ * Starlight ↔ RefineUI semantic aliases (aligned with ui.pelagornis.com).
+ * Alias values already switch on `[data-theme="dark"]`.
  */
 :root,
 :root[data-theme="light"],
-:root[data-theme="dark"] {
+:root[data-theme="dark"],
+::backdrop {
   --sl-font: var(--refineui-typography-body-1-font-family);
+  --sl-text-code: var(--refineui-typography-body-2-font-size);
+  --refineui-docs-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+
   --sl-color-white: var(--refineui-color-alias-foreground-primary);
   --sl-color-gray-1: var(--refineui-color-alias-foreground-primary);
   --sl-color-gray-2: var(--refineui-color-alias-foreground-secondary);
   --sl-color-gray-3: var(--refineui-color-alias-foreground-tertiary);
+  --sl-color-gray-4: var(--refineui-color-alias-border-hover);
   --sl-color-gray-5: var(--refineui-color-alias-border-default);
   --sl-color-gray-6: var(--refineui-color-alias-background-surface-hover);
+  --sl-color-gray-7: var(--refineui-color-alias-surface-sunken);
   --sl-color-black: var(--refineui-color-alias-background-primary);
+
+  --sl-color-accent-low: var(--refineui-color-alias-background-info-subtle);
+  --sl-color-accent: var(--refineui-color-alias-foreground-link);
+  --sl-color-accent-high: var(--refineui-color-alias-foreground-link-hover);
+
   --sl-color-text: var(--refineui-color-alias-foreground-secondary);
   --sl-color-text-accent: var(--refineui-color-alias-foreground-link);
+  --sl-color-text-invert: var(--refineui-color-alias-foreground-on-brand);
   --sl-color-bg: var(--refineui-color-alias-background-primary);
   --sl-color-bg-nav: var(--refineui-color-alias-background-primary);
-  --sl-color-bg-sidebar: var(--refineui-color-alias-background-primary);
+  --sl-color-bg-sidebar: var(--refineui-color-alias-surface-sunken);
   --sl-color-bg-inline-code: var(--refineui-color-alias-background-surface-hover);
-  --sl-color-hairline: var(--refineui-color-alias-border-default);
+  --sl-color-bg-accent: var(--refineui-color-alias-background-brand);
   --sl-color-hairline-light: var(--refineui-color-alias-border-subtle);
+  --sl-color-hairline: var(--refineui-color-alias-border-default);
   --sl-color-hairline-shade: var(--refineui-color-alias-border-subtle);
+  --sl-color-backdrop-overlay: var(--refineui-color-alias-surface-overlay);
+
+  --sl-color-orange-low: var(--refineui-color-alias-background-warning-subtle);
+  --sl-color-orange: var(--refineui-color-alias-foreground-warning);
+  --sl-color-orange-high: var(--refineui-color-alias-foreground-warning);
+  --sl-color-green-low: var(--refineui-color-alias-background-success-subtle);
+  --sl-color-green: var(--refineui-color-alias-foreground-success);
+  --sl-color-green-high: var(--refineui-color-alias-foreground-success);
+  --sl-color-blue-low: var(--refineui-color-alias-background-info-subtle);
+  --sl-color-blue: var(--refineui-color-alias-foreground-info);
+  --sl-color-blue-high: var(--refineui-color-alias-foreground-info);
+  --sl-color-purple-low: var(--refineui-color-alias-background-discovery-subtle);
+  --sl-color-purple: var(--refineui-color-alias-foreground-discovery);
+  --sl-color-purple-high: var(--refineui-color-alias-foreground-discovery);
+  --sl-color-red-low: var(--refineui-color-alias-background-error-subtle);
+  --sl-color-red: var(--refineui-color-alias-foreground-error);
+  --sl-color-red-high: var(--refineui-color-alias-foreground-error);
+
+  --sl-shadow-sm: var(--refineui-elevation-2);
+  --sl-shadow-md: var(--refineui-elevation-8);
+  --sl-shadow-lg: var(--refineui-elevation-16);
+
+  --sl-text-2xs: var(--refineui-typography-caption-1-font-size);
+  --sl-text-xs: var(--refineui-typography-caption-1-font-size);
+  --sl-text-sm: var(--refineui-typography-body-2-font-size);
+  --sl-text-base: var(--refineui-typography-body-1-font-size);
+  --sl-text-lg: var(--refineui-typography-body-1-font-size);
+  --sl-text-xl: var(--refineui-typography-sub-title-1-font-size);
+  --sl-text-2xl: var(--refineui-typography-title-3-font-size);
+  --sl-text-3xl: var(--refineui-typography-heading-4-font-size);
+  --sl-text-4xl: var(--refineui-typography-heading-3-font-size);
+  --sl-text-5xl: var(--refineui-typography-heading-2-font-size);
+  --sl-text-6xl: var(--refineui-typography-heading-1-font-size);
+
   --sl-text-h1: var(--refineui-typography-title-2-font-size);
   --sl-text-h2: var(--refineui-typography-title-3-font-size);
   --sl-text-h3: var(--refineui-typography-sub-title-1-font-size);
   --sl-text-h4: var(--refineui-typography-sub-title-2-font-size);
+  --sl-text-h5: var(--refineui-typography-body-1-font-size);
+
   --sl-nav-height: var(--refineui-size-foundation-size-540);
   --sl-sidebar-width: var(--refineui-size-foundation-size-2560);
   --sl-mobile-toc-height: var(--refineui-size-foundation-size-540);
   --sl-nav-pad-x: var(--refineui-spacing-size-large);
   --sl-nav-pad-y: 0px;
+  --sl-sidebar-pad-x: var(--refineui-spacing-size-large);
   --sl-content-pad-x: var(--refineui-spacing-size-large);
   --sl-content-inline-start: 0px;
 }
@@ -40,6 +91,12 @@
   :root {
     --sl-nav-pad-x: var(--refineui-spacing-size-x-large);
     --sl-content-inline-start: 0px;
+  }
+}
+
+@media (min-width: 72rem) {
+  :root {
+    --sl-content-pad-x: var(--refineui-spacing-size-x-large);
   }
 }
 

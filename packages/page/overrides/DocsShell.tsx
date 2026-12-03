@@ -26,8 +26,27 @@ import { DocsSidebar } from "./DocsSidebar";
 import type { DocsLabels } from "./labels";
 import type { DocsNavEntry } from "./nav";
 
-function SidebarResizeHandle({ animating, label }: { animating: boolean; label: string }) {
-    return <ResizableHandle withHandle disabled={animating} aria-label={label} />;
+function SidebarResizeHandle({
+    animating,
+    open,
+    label,
+}: {
+    animating: boolean;
+    open: boolean;
+    label: string;
+}) {
+    return (
+        <ResizableHandle
+            withHandle
+            disabled={animating || !open}
+            aria-label={label}
+            className="transition-[width,opacity] duration-[var(--refineui-motion-duration-panel)] ease-[var(--refineui-motion-easing-emphasized)]"
+            style={{
+                width: open ? "var(--refineui-size-foundation-size-120)" : 0,
+                opacity: open ? 1 : 0,
+            }}
+        />
+    );
 }
 
 /** PageFrame's inline script reads the same keys before hydration. */
@@ -40,11 +59,16 @@ const MIN_SIDEBAR = 14;
 const MAX_SIDEBAR = 36;
 /** Drag / Home to ~0% collapses the rail (float noise). */
 const COLLAPSE_AT = 1;
+const SCROLL_KEY = "refineui-docs-sidebar-scroll";
 
 const PANEL_MS = motionMsToNumber(semanticInteraction.duration.panel);
 const PANEL_EASING = semanticInteraction.easing.panel;
 
+/** Restores the docked rail scroll before first paint (refineui docs shell). */
+const RESTORE_SCROLL_SCRIPT = `(function(){try{var v=document.querySelector('#${DOCS_SIDEBAR_ID} [data-refineui="scroll-area-viewport"]');if(!v)return;var k='${SCROLL_KEY}';var raw=sessionStorage.getItem(k);if(raw!==null){v.scrollTop=Number(raw)||0;}else{var a=v.querySelector('[aria-current="page"]');if(a){var r=a.getBoundingClientRect(),b=v.getBoundingClientRect();if(r.bottom>b.bottom||r.top<b.top)v.scrollTop+=r.top-b.top-b.height/3;}}window.addEventListener('pagehide',function(){var c=document.querySelector('#${DOCS_SIDEBAR_ID} [data-refineui="scroll-area-viewport"]');if(c)sessionStorage.setItem(k,String(Math.round(c.scrollTop)));});}catch(e){}})();`;
+
 function readStoredSize(): number {
+    if (typeof window === "undefined") return DEFAULT_SIDEBAR;
     const raw = window.localStorage.getItem(STORAGE_KEY);
     const parsed = raw == null ? Number.NaN : Number(raw);
     if (!Number.isFinite(parsed)) return DEFAULT_SIDEBAR;
@@ -52,6 +76,7 @@ function readStoredSize(): number {
 }
 
 function readStoredCollapsed(): boolean {
+    if (typeof window === "undefined") return false;
     return window.localStorage.getItem(COLLAPSED_KEY) === "1";
 }
 
@@ -74,7 +99,7 @@ type ShellProps = {
 
 function DocsMainScroll({ children }: { children?: ReactNode }) {
     return (
-        <ScrollArea type="hover" data-docs-shell-main className="h-full w-full min-h-0">
+        <ScrollArea type="scroll" data-docs-shell-main className="h-full w-full min-h-0">
             <ScrollAreaViewport>{children}</ScrollAreaViewport>
             <ScrollAreaScrollbar orientation="vertical">
                 <ScrollAreaThumb />
@@ -93,7 +118,7 @@ function DocsShellSidebar({
 }: Pick<ShellProps, "title" | "titleHref" | "entries" | "githubHref" | "labels"> & {
     id?: string;
 }) {
-    return (
+    const sidebar = (
         <DocsSidebar
             id={id}
             title={title}
@@ -110,6 +135,16 @@ function DocsShellSidebar({
                 ) : null
             }
         />
+    );
+    if (id !== DOCS_SIDEBAR_ID) return sidebar;
+    return (
+        <>
+            {sidebar}
+            <script
+                suppressHydrationWarning
+                dangerouslySetInnerHTML={{ __html: RESTORE_SCROLL_SCRIPT }}
+            />
+        </>
     );
 }
 
@@ -311,7 +346,13 @@ function DocsDesktopShell({ title, titleHref, entries, githubHref, labels, child
                         </div>
                     ) : null}
                 </ResizablePanel>
-                {railOpen ? <SidebarResizeHandle animating={animating} label={labels.sidebarResize} /> : null}
+                {railOpen ? (
+                    <SidebarResizeHandle
+                        animating={animating}
+                        open={!collapsed}
+                        label={labels.sidebarResize}
+                    />
+                ) : null}
                 <ResizablePanel
                     size={100 - sidebarSize}
                     minSize={collapsed && !animating ? 100 : 50}
