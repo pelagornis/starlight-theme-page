@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { HeroAction, type HeroActionVariant } from "./HeroAction";
 
 const { data } = Astro.locals.starlightRoute.entry;
 const { siteTitle } = Astro.locals.starlightRoute;
@@ -26,10 +27,9 @@ if (image) {
 
 const hasImage = Boolean(darkImage || lightImage || rawHtml);
 
-function buttonVariant(variant: string | undefined) {
-  if (variant === "primary") return "primary";
-  if (variant === "minimal") return "ghost";
-  return "default";
+function actionVariant(variant: string | undefined): HeroActionVariant {
+  if (variant === "primary" || variant === "minimal" || variant === "secondary") return variant;
+  return "secondary";
 }
 
 const path = Astro.url.pathname.replace(/\/$/, "") || "/";
@@ -37,8 +37,8 @@ const home = path === "/" || path === "/ko" || path === "/ja" || path === "/zh";
 const splash = data.template === "splash" || home;
 const homeTitle = data.hero?.title ?? siteTitle;
 
-function externalLink(link: string) {
-  return /^https?:/i.test(link) ? { target: "_blank", rel: "noreferrer" } : {};
+function isExternal(link: string) {
+  return /^https?:/i.test(link);
 }
 ---
 
@@ -59,13 +59,14 @@ function externalLink(link: string) {
           actions.length > 0 && (
             <div data-refineui-home-actions>
               {actions.map(({ link, text, variant }) => (
-                <a
+                <HeroAction
                   href={link}
-                  data-refineui-home-cta={variant === "primary" ? "primary" : "secondary"}
-                  {...externalLink(link)}
+                  size="lg"
+                  variant={actionVariant(variant)}
+                  external={isExternal(link)}
                 >
                   {text}
-                </a>
+                </HeroAction>
               ))}
             </div>
           )
@@ -82,13 +83,14 @@ function externalLink(link: string) {
         actions.length > 0 && (
           <div class="page-hero-actions">
             {actions.map(({ link, text, variant }) => (
-              <a
-                class:list={["page-button", "page-button-md", `page-button-${buttonVariant(variant)}`]}
+              <HeroAction
                 href={link}
-                {...externalLink(link)}
+                size="md"
+                variant={actionVariant(variant)}
+                external={isExternal(link)}
               >
-                <span class="page-button-text">{text}</span>
-              </a>
+                {text}
+              </HeroAction>
             ))}
           </div>
         )
@@ -156,59 +158,6 @@ function externalLink(link: string) {
     display: flex;
     flex-wrap: wrap;
     gap: var(--refineui-spacing-size-small);
-  }
-
-  .page-button {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: var(--refineui-size-button-min-height-md);
-    padding: var(--refineui-spacing-size-x-small) var(--refineui-spacing-size-large);
-    border: var(--refineui-stroke-width-thin) solid transparent;
-    border-radius: var(--refineui-radius-rounded-x-large);
-    font-family: var(--refineui-text-subtitle-md-font-family);
-    font-size: var(--refineui-text-subtitle-md-font-size);
-    font-weight: var(--refineui-text-subtitle-md-font-weight);
-    line-height: var(--refineui-text-subtitle-md-line-height);
-    text-decoration: none;
-    transition:
-      background-color var(--refineui-motion-duration-fast) var(--refineui-motion-easing-ease-out),
-      color var(--refineui-motion-duration-fast) var(--refineui-motion-easing-ease-out);
-  }
-
-  .page-button-text {
-    color: inherit;
-  }
-
-  .page-button-primary {
-    background: var(--refineui-color-alias-background-brand);
-    color: var(--refineui-color-alias-foreground-inversed);
-  }
-
-  .page-button-default {
-    background: var(--refineui-color-alias-background-surface-hover);
-    color: var(--refineui-color-alias-foreground-primary);
-  }
-
-  .page-button-ghost {
-    background: transparent;
-    color: var(--refineui-color-alias-foreground-secondary);
-  }
-
-  .page-button-primary:hover {
-    background: var(--refineui-color-alias-background-brand-hover);
-  }
-
-  .page-button-default:hover,
-  .page-button-ghost:hover {
-    background: var(--refineui-color-alias-background-surface-hover);
-    color: var(--refineui-color-alias-foreground-primary);
-  }
-
-  .page-button:focus-visible {
-    outline: var(--refineui-focus-ring-width) var(--refineui-focus-ring-style) var(--refineui-focus-ring-color);
-    outline-offset: var(--refineui-focus-ring-offset);
   }
 
   .page-hero-visual {
@@ -472,51 +421,6 @@ function externalLink(link: string) {
     flex-wrap: wrap;
     justify-content: center;
     gap: var(--refineui-spacing-size-small);
-  }
-
-  [data-refineui-home-cta] {
-    box-sizing: border-box;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-height: var(--refineui-size-button-min-height-lg);
-    padding-block: var(--refineui-spacing-size-small);
-    padding-inline: var(--refineui-spacing-size-x-large);
-    border: var(--refineui-stroke-width-thin) solid transparent;
-    border-radius: var(--refineui-radius-rounded-circle);
-    font-family: var(--refineui-text-label-md-font-family);
-    font-size: var(--refineui-text-label-md-font-size);
-    font-weight: var(--refineui-text-label-md-font-weight);
-    line-height: var(--refineui-text-label-md-line-height);
-    text-decoration: none;
-    transition:
-      background-color var(--refineui-motion-duration-normal) var(--refineui-motion-easing-standard),
-      border-color var(--refineui-motion-duration-normal) var(--refineui-motion-easing-standard);
-  }
-
-  [data-refineui-home-cta="primary"] {
-    background: var(--refineui-color-alias-background-brand);
-    color: var(--refineui-color-alias-foreground-inversed);
-  }
-
-  [data-refineui-home-cta="primary"]:hover {
-    background: var(--refineui-color-alias-background-brand-hover);
-  }
-
-  [data-refineui-home-cta="secondary"] {
-    border-color: var(--refineui-color-alias-border-default);
-    background: var(--refineui-color-alias-background-primary);
-    color: var(--refineui-color-alias-foreground-primary);
-  }
-
-  [data-refineui-home-cta="secondary"]:hover {
-    border-color: var(--refineui-color-alias-border-hover);
-    background: var(--refineui-color-alias-background-primary-hover);
-  }
-
-  [data-refineui-home-cta]:focus-visible {
-    outline: var(--refineui-focus-ring-width) var(--refineui-focus-ring-style) var(--refineui-focus-ring-color);
-    outline-offset: var(--refineui-focus-ring-offset);
   }
 
   @media (min-width: 50em) {
